@@ -1,0 +1,18 @@
+[project]
+name = "solidworks-ai-mcp"
+version = "0.5.0"
+description = "Open-source SOLIDWORKS MCP server for AI-assisted CAD modeling, underdefined sketch auditing, assembly mating, Simulink inertia export, and Simulation FEA."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ugur Temur" }]
+keywords = ["solidworks", "mcp", "cad", "fea", "simulation", "mechatronics", "claude", "ai"]
+dependencies = [
+    "fastmcp>=2.0.0",
+    "pywin32>=306",
+    "pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ugurtemur/solidworks-ai-mcp"
+Repository = "https://github.com/ugurtemur/solidworks-ai-mcp"
