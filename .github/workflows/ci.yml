@@ -28,6 +28,11 @@ jobs:
         shell: python
         run: |
           import asyncio
+          import os
+          import sys
+
+          sys.path.insert(0, os.getcwd())
+
           import sw_bot
           from fastmcp import Client
 
