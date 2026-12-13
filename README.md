@@ -23,7 +23,7 @@
 <p align="center">
   <img src="docs/demo_live.gif" alt="Live Claude Desktop + SOLIDWORKS 2025 CAD and FEA Demo" width="100%" />
 </p>
-<p align="center"><em>Live split-screen run: Claude Desktop driving SOLIDWORKS 2025 end-to-end (3D modeling â†’ fillets â†’ 6061 Alloy â†’ Static FEA â†’ Von Mises contour plot).</em></p>
+<p align="center"><em>Live split-screen run: Claude Desktop driving SOLIDWORKS 2025 end-to-end (3D modeling &rarr; fillets &rarr; 6061 Alloy &rarr; Static FEA &rarr; Von Mises contour plot).</em></p>
 
 All renders below were generated directly inside **SOLIDWORKS Premium 2025** by the MCP server itself:
 
