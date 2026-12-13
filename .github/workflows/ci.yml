@@ -22,12 +22,22 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Bytecode compilation check
-        run: |
-          python -m py_compile sw_bot.py sw_advanced.py sw_fea.py setup_claude.py run_live_tests.py run_assembly_tests.py
+        run: python -m py_compile sw_bot.py sw_advanced.py sw_fea.py setup_claude.py run_live_tests.py run_assembly_tests.py
 
       - name: Verify MCP server tool registration
+        shell: python
         run: |
-          python -c "import asyncio, sw_bot; from fastmcp import Client; async def check(): async with Client(sw_bot.mcp) as c: tools = await c.list_tools(); print(f'Registered MCP tools: {len(tools)}'); assert len(tools) >= 40; asyncio.run(check())"
+          import asyncio
+          import sw_bot
+          from fastmcp import Client
+
+          async def main():
+              async with Client(sw_bot.mcp) as client:
+                  tools = await client.list_tools()
+                  print(f"Registered MCP tools: {len(tools)}")
+                  assert len(tools) >= 40, f"Expected >= 40 tools, got {len(tools)}"
+
+          asyncio.run(main())
 
       - name: Verify Claude setup CLI
         run: python setup_claude.py --help
