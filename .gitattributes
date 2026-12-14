@@ -5,3 +5,4 @@
 *.txt text eol=lf
 *.yml text eol=lf
 *.png binary
+*.bat text eol=crlf

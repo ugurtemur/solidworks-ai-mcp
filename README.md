@@ -73,7 +73,18 @@ Most CAD automation scripts blindly push coordinates and fail silently on real e
 - **Optional (for FEA):** Enable `Tools -> Add-Ins -> SOLIDWORKS Simulation`
 - **MCP Client:** Claude Desktop, Cursor, or any stdio-compatible MCP host
 
-### 1. Clone & Install
+### Option A: One-Click Install (No Terminal Required)
+
+1. **[Download ZIP](https://github.com/ugurtemur/solidworks-ai-mcp/archive/refs/heads/main.zip)** (or click the green **Code → Download ZIP** button above).
+2. Right-click the ZIP file and select **Extract All**.
+3. Open the extracted folder and double-click **`install.bat`** *(automatically checks Python 3.10+, creates `.venv`, installs dependencies, and configures Claude Desktop)*.
+4. Open **SOLIDWORKS**, reopen **Claude Desktop**, and start prompting.
+
+> *Tip: For Safe Mode (disables `run_solidworks_python`), run `install.bat --safe-mode` from a terminal.*
+
+### Option B: Developer Install (Git + PowerShell)
+
+#### 1. Clone & Install
 ```powershell
 git clone https://github.com/ugurtemur/solidworks-ai-mcp.git
 cd solidworks-ai-mcp
@@ -82,7 +93,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 2. Auto-Configure Claude Desktop
+#### 2. Auto-Configure Claude Desktop
 Automatically detects both classic `%APPDATA%\Claude` and Windows Store MSIX `%LOCALAPPDATA%\Claude-Data` installations:
 
 ```powershell
@@ -158,6 +169,7 @@ solidworks-ai-mcp/
 ├── sw_bot.py                 # Core FastMCP server, sketch audit/fix, 2D/3D primitives, viewport, API bridge
 ├── sw_advanced.py            # Parametric revision, revolve, patterns, mirror, materials, Simulink inertia & assemblies
 ├── sw_fea.py                 # SOLIDWORKS Simulation COM engine (Static/Modal FEA, loads, mesh, results & plots)
+├── install.bat               # Double-click Windows installer (venv + deps + Claude setup)
 ├── setup_claude.py           # One-click Claude Desktop (MSIX + Classic) configurator
 ├── run_live_tests.py         # Live QA Suite 1 (6 tests)
 ├── run_assembly_tests.py     # Live QA Suite 2 (6 tests)
